@@ -32,6 +32,13 @@ results = research_web("latest FIFA World Cup news")
 print(results.model_dump_json(indent=2))
 ```
 
+You can also run it from the terminal:
+
+```powershell
+uv run research_web "latest FIFA World Cup news"
+```
+
+Provide a search query; titles, URLs, content, and scores are returned by Tavily.
 Pass only a focused query to web search; avoid including private email content.
 
 ## Project layout
