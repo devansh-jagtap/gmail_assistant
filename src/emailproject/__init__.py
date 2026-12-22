@@ -1,0 +1,1 @@
+"""Core email-agent package."""
