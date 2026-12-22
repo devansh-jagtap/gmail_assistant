@@ -6,6 +6,7 @@ from emailproject.graph import email_reply
 from emailproject.models import (
     EmailClassification,
     EmailReply,
+    EmailReplyBody,
     GmailMessage,
     WebResearch,
     WebSearchResult,
@@ -14,11 +15,14 @@ from emailproject.models import (
 
 class ResponderTests(unittest.TestCase):
     def test_reply_graph_uses_email_and_optional_context(self) -> None:
-        expected = EmailReply(body="Thanks for sharing the details.")
         email = GmailMessage(
             sender="sender@example.com",
             subject="Project update",
             body="Here is the latest project update.",
+        )
+        expected = EmailReply(
+            to=email.sender,
+            body="Thanks for sharing the details.",
         )
         classification = EmailClassification(
             label="important",
@@ -42,12 +46,13 @@ class ResponderTests(unittest.TestCase):
             patch("emailproject.agents.responder.ChatOpenAI") as chat_openai,
         ):
             chat_openai.return_value.with_structured_output.return_value.invoke.return_value = (
-                expected
+                EmailReplyBody(body=expected.body)
             )
 
             result = email_reply(email, classification, research)
 
         self.assertEqual(result, expected)
+        self.assertEqual(result.to, email.sender)
         messages = (
             chat_openai.return_value.with_structured_output.return_value.invoke.call_args.args[
                 0

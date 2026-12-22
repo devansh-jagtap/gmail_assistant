@@ -28,5 +28,10 @@ class WebResearch(BaseModel):
     results: list[WebSearchResult]
 
 
+class EmailReplyBody(BaseModel):
+    body: str
+
+
 class EmailReply(BaseModel):
+    to: str
     body: str

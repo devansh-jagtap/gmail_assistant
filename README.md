@@ -57,6 +57,7 @@ draft = email_reply(
         body="Here is the latest project update.",
     )
 )
+print(draft.to)
 print(draft.body)
 ```
 

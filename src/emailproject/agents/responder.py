@@ -1,13 +1,13 @@
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
-from emailproject.models import EmailReply
+from emailproject.models import EmailReply, EmailReplyBody
 from emailproject.state import ResponderState
 
 
 def email_reply_node(state: ResponderState) -> dict[str, EmailReply]:
     responder = ChatOpenAI(model="gpt-4o-mini", temperature=0).with_structured_output(
-        EmailReply
+        EmailReplyBody
     )
     email = state["email"]
     classification = state.get("classification")
@@ -44,4 +44,5 @@ def email_reply_node(state: ResponderState) -> dict[str, EmailReply]:
             ),
         ]
     )
-    return {"reply": EmailReply.model_validate(result)}
+    reply_body = EmailReplyBody.model_validate(result)
+    return {"reply": EmailReply(to=email.sender, body=reply_body.body)}
