@@ -26,4 +26,7 @@ class WebSearchResult(BaseModel):
 class WebResearch(BaseModel):
     query: str
     results: list[WebSearchResult]
-    
+
+
+class EmailReply(BaseModel):
+    body: str

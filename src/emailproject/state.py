@@ -1,6 +1,11 @@
 from typing import NotRequired, TypedDict
 
-from emailproject.models import EmailClassification, GmailMessage, WebResearch
+from emailproject.models import (
+    EmailClassification,
+    EmailReply,
+    GmailMessage,
+    WebResearch,
+)
 
 
 class EmailAgentState(TypedDict):
@@ -14,3 +19,10 @@ class EmailAgentState(TypedDict):
 class ResearchState(TypedDict):
     query: str
     research: NotRequired[WebResearch]
+
+
+class ResponderState(TypedDict):
+    email: GmailMessage
+    classification: NotRequired[EmailClassification]
+    research: NotRequired[WebResearch]
+    reply: NotRequired[EmailReply]

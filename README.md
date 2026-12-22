@@ -1,8 +1,8 @@
 # Email Assistant
 
 A Python-only email agent project built with LangGraph. It currently includes
-email classification and a Tavily-powered web researcher. A response-drafting
-agent will be added next.
+email classification, a Tavily-powered web researcher, and a response-drafting
+agent. Each agent has its own graph and can be called independently.
 
 ## Setup
 
@@ -40,6 +40,31 @@ uv run research_web "latest FIFA World Cup news"
 
 Provide a search query; titles, URLs, content, and scores are returned by Tavily.
 Pass only a focused query to web search; avoid including private email content.
+
+## Draft a reply
+
+The responder accepts an email and optional classification and research context.
+It returns a draft; it does not send email:
+
+```python
+from emailproject.graph import email_reply
+from emailproject.models import GmailMessage
+
+draft = email_reply(
+    GmailMessage(
+        sender="sender@example.com",
+        subject="Project update",
+        body="Here is the latest project update.",
+    )
+)
+print(draft.body)
+```
+
+You can also draft from the terminal without running the other agents:
+
+```powershell
+uv run email_reply --sender "sender@example.com" --subject "Project update" --body "Here is the latest project update."
+```
 
 ## Project layout
 

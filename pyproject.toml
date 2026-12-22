@@ -15,6 +15,7 @@ dependencies = [
 [project.scripts]
 emailproject = "emailproject.cli:main"
 research_web = "emailproject.cli:research_main"
+email_reply = "emailproject.cli:reply_main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
